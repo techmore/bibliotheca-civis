@@ -12,7 +12,7 @@ GitHub Pages serves the root of the main branch. The site has no dependency on a
 
 ## Maintaining the collection
 
-The catalogue lists 49 proposed volumes. Six page counts come from digital proofs. The other 43 are estimates. Full manuscripts remain outside this repository.
+The catalogue lists 49 proposed volumes. Six page counts come from digital proofs. The other 43 are estimates. The [print room](https://techmore.github.io/bibliotheca-civis/#editions) includes Augustine reading proofs, the format study and a removable jacket pattern in the editions directory. Other manuscripts remain outside this repository.
 
 The inline `catalogue` entries contain the year, title, contents, pages, facing-language flag, digital-proof flag and mixed-edition hardcover flag. Keep the print-plan comparison figures in `calculate()` in sync with changes to the catalogue. Check the default paperback estimate against the sum of the individual title prices.
 
