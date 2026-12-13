@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My study · Bibliotheca Civis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#193932;font:16px/1.55 system-ui}main{width:min(1080px,92%);margin:auto;padding:24px 0 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:18px}small,header>a,legend{font:650 12px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase}a,small{color:#893e28;text-underline-offset:4px}header a{color:inherit;text-decoration:none}nav{font-size:14px}a:hover{text-decoration:underline}.hero{position:relative;overflow:hidden;background:#153c34;color:#fff6df;padding:clamp(26px,5vw,58px);isolation:isolate}.hero small{color:#efc689}.hero p{margin:0;max-width:33em}.hero svg{position:absolute;right:2%;top:0;height:100%;z-index:-1;width:32%;color:#d6b67a}h1,h2,h3,blockquote{font:normal 34px/1.13 Georgia,serif;margin:10px 0 16px}h1{font-size:clamp(42px,6vw,74px);font-style:italic}h3{font-size:24px}section{margin-top:34px;border-top:1px solid #9fa897;padding-top:18px}article{min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:5%}p{margin:9px 0 16px}label{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #d7d5c5;cursor:pointer}label span{flex:1}input{width:20px;height:20px;accent-color:#205447;flex:none}label:has(:checked){color:#526960;background:#e9ecde}em,.hint{font-size:14px;color:#58645a}button,select,textarea{font:inherit;color:inherit;background:#fffdf6;border:1px solid #a2a28c;padding:8px;border-radius:4px;max-width:100%}button,select,summary{cursor:pointer}textarea{width:100%;padding:16px;resize:vertical}button:hover,button[aria-pressed=true]{background:#193932;color:white}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.tabs button{flex:1;font-size:14px}#lesson{background:#f0ebdc;padding:22px;border-left:3px solid #a46b39}#lesson p{min-height:3em}progress{width:100%;accent-color:#903e27;height:9px}details{border-bottom:1px solid #c5c9b7;padding:13px 0}summary{font:22px Georgia}blockquote{font-style:italic;font-size:24px;line-height:1.45;color:#79432c}footer{margin-top:32px;border-top:3px double;padding-top:16px}#status{font-size:14px} @media(max-width:850px){.hero svg{opacity:.16}.pair{grid-template-columns:1fr;gap:0}.hero p{max-width:100%}}@media print{nav,button,textarea,#notes,footer{display:none}.pair{display:block}section{break-inside:avoid}}
+</style>
+<main>
+<header><a href="index.html">✥　Bibliotheca Civis</a><nav><a href="#today">Today</a><a href="#path">Reading path</a><a href="#latin">Latin</a><a href="#office">Office</a><a href="#notes">Journal</a></nav></header>
+<div class="hero"><small>The Citizen’s Library　 /　 My study</small><h1>Ora et lege</h1><p>Pray and read. A quiet hour with Benedict, Bernard and Augustine, one passage at a time.</p>
+<svg viewBox="0 0 300 260" aria-hidden="true" fill="none" stroke="currentColor">
+<circle cx="150" cy="120" r="100"/><circle cx="150" cy="120" r="94" stroke-dasharray="1 5" stroke-width="5"/><circle cx="150" cy="120" r="77"/><path d="M150 7V162M37 120H263M72 42L228 198M228 42L72 198" opacity=".5"/><path d="M150 50L158 110L198 120L158 128L150 158L142 128L102 120L142 110Z" fill="currentColor"/>
+<g fill="#153c34" stroke-width="2"><path d="M22 157Q94 137 150 177Q206 137 278 157V232Q211 216 150 244Q89 216 22 232Z"/><path d="M31 148Q90 134 150 177Q210 134 269 148V222Q210 209 150 239Q90 209 31 222Z"/></g><path d="M150 177V239M40 162Q88 151 139 181M40 174Q88 163 139 192M40 186Q88 175 139 203M40 198Q88 187 139 214M260 162Q212 151 161 181M260 174Q212 163 161 192M260 186Q212 175 161 203M260 198Q212 187 161 214"/></svg></div>
+<div class="pair"><section id="today"><div class="row"><small id="date"></small><small id="total"></small></div><h2>A daily rhythm</h2><div id="checks"></div><p class="hint">Short day? Choose one prayer. Tomorrow starts fresh.</p></section>
+<section id="path"><small>Three months at your own pace</small><h2>Reading path</h2><div class="tabs" id="tabs"></div><div id="lesson"></div><progress aria-label="Readings completed" max="12" value="0"></progress><div class="row"><button id="back">← Previous</button><span id="count"></span><button id="next">Next →</button></div></section></div>
+<section id="latin"><small>Lingua Latina　 /　 15 minutes</small><h2>Where to begin with Latin</h2>
+<div class="pair"><article><h3>Start with the Office</h3>Open Collins’s <i>An Introduction to Ecclesiastical Latin</i>. Read the pronunciation guide aloud, then begin the first unit. Try the opening of the Little Office slowly.
+<blockquote>Deus, in adiutorium meum intende.</blockquote>O God, come to my assistance. Find <i>meum</i> (“my”) and <i>adiutorium</i> (“help”). Your book may spell it <i>adjutorium</i>.</article>
+<article><h3>Check the spine</h3><p><a href="https://hackettpublishing.com/lingua-latina-per-se-illustrata-series/lingua-latina-pars-i-grammatica-latina">Grammatica Latina</a> · 9781585102235<br>32 pages of tables. Keep it open beside the reader when a word ending puzzles you.</p>
+<p><a href="https://hackettpublishing.com/lingua-latina-per-se-illustrata-series/familia-romana-part-i/lingua-latina-pars-i-familia-romana-full-color-edition">Familia Romana</a> · 9781585104208<br>The illustrated reader has 35 chapters. Start at <i>Imperium Romanum</i>. Follow the map, reread aloud and try the exercises before moving on.</p></article></div></section>
+<section id="office"><small>Discernment　 /　 Night prayer</small><h2>Finding a familiar Compline</h2>
+<p>Keep the Little Office as home base. On a few ordinary evenings, try Monastic Compline with Psalms 4, 90 and 133. Then try Roman Compline on different weekdays. Use <a href="https://www.divinumofficium.com/">Divinum Officium</a> to compare the Monastic and 1960 Roman versions.</p>
+<p>Which words stayed with you the following day? When the weekend changed your routine, which prayer did you want to come back to?</p></section>
+<section><small>Reference shelf</small><h2>Alongside the books</h2>
+<details open><summary>Augustine in Latin and English</summary><p><a href="editions/Pocket-I.pdf">Confessions I–VIII</a> · <a href="editions/Pocket-II.pdf">IX–XIII</a> · <a href="augustine.html">Augustine catalogue</a></p>Compare one paragraph in Chadwick with the facing Latin and Pilkington translation. Begin with the restless heart in I.1.</details>
+<details><summary>Prayer and the Mass</summary><p><a href="https://www.newadvent.org/fathers/1102130.htm">Letter 130 to Proba, §§17–20</a> asks why we pray at set times. Read it alongside your Little Office. After Sunday Mass, look up one gesture or prayer in Jungmann’s <i>The Mass of the Roman Rite</i>.</p></details>
+<details><summary>Love and the life of the mind</summary><p><a href="https://www.ccel.org/ccel/bernard/loving_god.xi.html">Bernard, On Loving God IX</a> · <a href="https://www.newadvent.org/fathers/12021.htm">Augustine, On Christian Doctrine I</a> · <a href="https://www.newadvent.org/fathers/1303.htm">On Catechizing the Uninstructed</a></p></details>
+</section>
+<section id="notes"><small>My journal</small><h2>What stayed with me?</h2><blockquote>To know the truth, to learn how to love, and to remember that I was loved before I understood any of it.</blockquote>
+<div class="row"><label for="day">Entry <input style="width:auto;height:auto" type="date" id="day"></label><button id="now">Today</button></div>
+<textarea id="note" rows="5" placeholder="A line to remember, a question, a page to return to…" aria-label="Journal entry"></textarea>
+<div class="row"><span id="status" role="status"></span><button id="save">Download journal &amp; progress</button></div>
+<p class="hint">Stored in this browser profile on this site. Other people using the same profile can read it. Entries do not sync. Download a copy before clearing browser data.</p></section>
+<footer><a href="index.html">← The Citizen’s Library</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),key='bc-study-1',tasks=[['Morning · Lauds',10],['Rule of Saint Benedict',5],['Latin practice',15],['Main reading',20],['Evening · Vespers or Compline',10]]
+const readings=[
+['Bernard · On Loving God I–VII','Why love God? Read Benedict’s Prologue alongside Bernard. Notice the first thing Benedict asks you to do.'],
+['On Loving God VIII–end','Linger over chapter IX. How can turning to God for comfort grow into affection for God himself?'],
+['Confessions I–IV','Follow Augustine through school, friendships and loss. What did he hope praise would give him?'],
+['Confessions V–VIII','Watch the distance between understanding and acting. Reread the garden scene slowly.'],
+['Confessions IX–X','Stay with Monica at Ostia. Then read about memory and desire. Which part of the search feels familiar?'],
+['Confessions XI–XIII','Follow the questions about time and creation. Read the opening of Genesis alongside the last two books.'],
+['Free Choice I–II','Begin Peter King’s Cambridge volume. Why give us freedom if we can misuse it?'],
+['Free Choice III · Reconsiderations','Read Book III, then Reconsiderations 1.9. What does Augustine clarify about foreknowledge?'],
+['On Grace and Free Choice','Continue in King, page 141. Where does human effort fit? Read the later essays as time allows.'],
+['City of God XIV.28 · I','Start with the two loves, then go back to the sack of Rome. What can a city lose without losing its good?'],
+['City of God V','Follow the argument about freedom in chapters 9–10 and Roman glory in 12–19. What motivates public virtue?'],
+['City of God XIX.12–17','How does peace at home relate to peace in a city? Return to Book II when ready to read the whole work in order.']]
+let data={days:{},notes:{},done:[],index:0},ready=true
+try{Object.assign(data,JSON.parse(localStorage.getItem(key)))}catch{ready=false}
+function store(){try{localStorage.setItem(key,JSON.stringify(data));ready=true}catch{ready=false}
+el('status').textContent=ready?'Saved in this browser':'Storage unavailable. Download before leaving.'}
+function today(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function tick(parent,title,checked,change,extra=''){
+let label=document.createElement('label');label.innerHTML='<input type="checkbox"><span>'+title+'</span>'+extra
+let box=label.firstChild;box.checked=checked;box.onchange=()=>{change(box.checked);store()};parent.append(label)}
+function daily(){
+let date=today(),list=data.days[date]||[]
+el('date').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})
+function total(){el('total').textContent=tasks.reduce((n,t,i)=>n+(list[i]?t[1]:0),0)+' / 60 min planned'}
+el('checks').replaceChildren()
+tasks.forEach(([name,min],i)=>tick(el('checks'),name,!!list[i],v=>{list[i]=v;data.days[date]=list;total()},'<em>'+min+' min</em>'));total()}
+function path(i){
+data.index=i;store()
+let lesson=el('lesson')
+el('tabs').replaceChildren()
+;['I · Love','II · Freedom','III · Rome'].forEach((name,n)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',n===Math.floor(i/4));b.onclick=()=>path(n*4);el('tabs').append(b)})
+lesson.innerHTML='<small>Reading '+(i+1)+' of 12</small><h3>'+readings[i][0]+'</h3><p>'+readings[i][1]+'</p>'
+function tally(){let n=data.done.filter(Boolean).length;document.querySelector('progress').value=n;el('count').textContent=n+' / 12 read'}
+tick(lesson,'Finished this reading',!!data.done[i],v=>{data.done[i]=v;tally()});tally()
+el('back').disabled=i===0;el('next').disabled=i===11}
+el('back').onclick=()=>path(data.index-1);el('next').onclick=()=>path(data.index+1)
+function journal(day){el('day').value=day||today();el('note').value=data.notes[el('day').value]||''}
+el('day').onchange=e=>journal(e.target.value);el('now').onclick=()=>journal()
+el('note').oninput=e=>{data.notes[el('day').value||today()]=e.target.value;store()}
+el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,tasks,readings},null,2)],{type:'application/json'}));a.download='study-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+daily();journal();path(data.index)
+let current=today()
+function rollover(){if(current!==today()){if(el('day').value===current)journal();current=today();daily()}}
+setInterval(rollover,30000);window.addEventListener('focus',rollover)
+</script></html>
