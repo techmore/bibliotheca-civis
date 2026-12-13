@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily practice · Bibliotheca Civis</title>
+<meta name="theme-color" content="#f9f6ec">
+<style>
+*{box-sizing:border-box}
+:root{--red:#903e25;--ink:#233d32;--rule:#cdc6ae;--paper:#f9f6ec}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(960px,91%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:14px;padding:18px 0;border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-bottom:44px}
+a{color:var(--red);text-underline-offset:4px}
+header a:first-child{font:bold 18px Georgia;color:inherit;text-decoration:none}
+h1,h2,h3,blockquote{font:normal 32px/1.12 Georgia,serif;margin:10px 0}
+h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.045em;font-style:italic}
+small{color:var(--red);font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+.hero{margin:30px 0 22px}
+.hero p{margin:4px 0}
+svg{width:145px;color:var(--red)}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:1px solid var(--rule);font:inherit;color:inherit;background:transparent;border-radius:4px;min-height:44px;padding:8px 13px}
+button:hover,summary:hover{background:#ede9da}
+button[aria-pressed=true],.action{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b15b28;outline-offset:3px}
+#hours{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#hours button{padding:9px 2px;font:19px Georgia}
+#hours span{display:block;font:12px system-ui;margin-top:4px}
+.panel{margin:16px 0 26px;padding:clamp(18px,3vw,34px);background:#fffdf7;border:1px solid var(--rule);border-top:3px solid var(--red);display:grid;grid-template-columns:1.22fr 1fr;gap:26px}
+aside{border-left:1px solid var(--rule);padding-left:26px}
+blockquote{font-size:22px;line-height:1.35;font-style:italic}
+.action{background:var(--red);border-color:var(--red)}
+.action:hover{background:#72321d}
+details{border-top:1px solid var(--rule);padding:8px 0}
+summary{font:23px Georgia;padding:12px 0}
+#words{display:flex;flex-wrap:wrap;gap:6px}
+#words button{font-size:15px}
+.hint,footer{font-size:14px;color:#506056}
+ol{padding-left:24px}li{margin:.6em 0}
+.today{color:var(--red);font-weight:600}
+@media(max-width:700px){.panel{display:block}aside{border:0;border-top:1px solid var(--rule);margin-top:20px;padding:16px 0 0}#hours{grid-template-columns:repeat(3,1fr)}svg{display:none}.hero{margin:18px 0}header{padding:13px 0}h2{font-size:29px}}
+</style>
+</head>
+<body>
+<header><a href="index.html">✥　Bibliotheca Civis</a><a href="study.html">My study →</a></header>
+<main>
+<div class="hero row"><div><small id="date">A companion to the Office</small><h1>Daily practice</h1><p>Choose one hour. Pray, notice, then return to the day.</p></div>
+<svg viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 72H156M19 80H141M44 88H116M45 72a35 35 0 0 1 70 0M80 8V29M80 19H70M80 19H90M53 12l9 22M29 27l16 16M13 48l23 9M107 12l-9 22M131 27l-16 16M147 48l-23 9"/></svg></div>
+<noscript>Enable JavaScript for the hourly prompts, or use the seven practices below.</noscript>
+<div id="hours" role="group" aria-label="Choose an hour"></div>
+<div class="panel">
+<section aria-live="polite"><small id="skill"></small><h2 id="title"></h2><blockquote id="prayer"></blockquote><p id="guide"></p><button class="action" id="done">Mark complete</button><p id="status" class="hint"></p></section>
+<aside><small>Today’s question</small><h3 id="theme"></h3><p id="question"></p><a href="study.html#office">Prayer resources</a> · <a href="https://www.divinumofficium.com/">Open the Office ↗</a></aside>
+</div>
+<details id="snapshot"><summary>Take a snapshot · one minute</summary>
+<p>Feel your feet on the floor. Notice one physical sensation. Which words come close? Pick up to two, or leave it open.</p>
+<div id="words"></div>
+<p id="response" aria-live="polite"></p>
+<p>Finish aloud or silently. “My impulse is ___. One thing I can choose is ___.”</p>
+<button id="clear">Clear words</button> <span class="hint">Your words disappear when you close this exercise.</span>
+</details>
+<details><summary>When an urge interrupts</summary>
+<p><b>Stop.</b> Pause before acting. <b>Take a step back.</b> Put down what you’re holding and take a breath. <b>Observe.</b> What happened just before the urge? What do you hope will change? <b>Proceed mindfully.</b> Choose a small action that meets the need.</p>
+<p>If you need rest, try sitting quietly for two minutes. If you need company, ask someone for a short walk. Then notice whether the urge changed.</p>
+</details>
+<details><summary>Seven days of practice</summary>
+<p>Start today. Each week repeats, so you can return whenever you like.</p><ol id="week"></ol>
+</details>
+<details><summary>About this companion</summary>
+<p>These brief original prayers and DBT-inspired exercises can accompany the Divine Office. Use your usual prayer book for the liturgy. This is a personal study aid, separate from clinical DBT treatment.</p>
+<p>Only today’s completion marks are saved in this browser. They reset at local midnight. No account, journal uploads or analytics.</p>
+<a href="https://techmore.github.io/dbt/">Explore the 14-day DBT practice kit</a> · <a href="https://techmore.github.io/dbt/worksheets.html">Worksheets</a>
+</details>
+</main>
+<footer><span>Reflect on what you notice. Leave room for what you don’t yet know.</span><a href="https://techmore.github.io/dbt/">DBT practice kit →</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const hours=[
+['Lauds','Morning','Observe','Begin where you are','Christ, help me notice what needs care today.','Feel the ground beneath you. Name one sensation and one need. Choose a first act of care before opening your messages.'],
+['Terce','Midmorning','Describe','Find the words','Lord, give me patience with what I cannot name.','Take a snapshot below. Try one word for the feeling, then a more precise one. “I don’t know yet” counts.'],
+['Sext','Midday','Participate','Give lunch your attention','Lord, bless this food and those who prepared it.','Put the screen aside for the first few bites. Notice warmth, texture and taste. When your mind wanders, gently return to the meal.'],
+['None','Midafternoon','Check the facts','Separate fact from story','Christ, help me see clearly and respond with charity.','Choose a small frustration. What would a camera have recorded? What did you infer? Consider one other possible explanation.'],
+['Vespers','Evening','Wise mind','Lay down the work','Lord, hold what I leave unfinished.','Write one unfinished task and its next step on paper. Ask what you feel and what you know. Choose how you want to spend the next ten minutes.'],
+['Compline','Night','Reflect','Let the day rest','Into your hands, Lord, I entrust this day.','Recall one moment. What happened, what did you want, and what did you do? Name one kindness you received or could offer tomorrow. Let that be enough.']]
+const days=[
+['Listen','What can I hear, see or feel in this moment?'],
+['Find an overtone','What quieter feeling might be present alongside the strongest one?'],
+['Do one thing','Which ordinary task could I give my full attention for two minutes?'],
+['Pause','What did I hope my last impulse would give me?'],
+['Hold two truths','What two true things about today can I join with “and”?'],
+['Reach out','Who could I invite into one small part of my day?'],
+['Look back','What helped me return this week? What would I like to keep?']]
+let day='',active,marks=[],stored=true
+const key='bc-practice-v1'
+function show(i){
+ active=i
+ const h=hours[i]
+ ;['skill','title','prayer','guide'].forEach((id,n)=>$(id).textContent=h[n+2])
+ Array.from($('hours').children).forEach((b,j)=>{
+ b.setAttribute('aria-pressed',j===i)
+ b.innerHTML=hours[j][0]+(marks.includes(j)?' ✓':'')+'<span>'+hours[j][1]+'</span>'
+ })
+ $('done').textContent=marks.includes(i)?'Completed ✓ · Undo':'Mark complete'
+ $('status').textContent=stored?'Only checkmarks are saved on this device today.':'Checkmarks are temporary. Browser storage is unavailable.'
+}
+hours.forEach((h,i)=>{const b=document.createElement('button');b.onclick=()=>show(i);$('hours').append(b)})
+function refresh(){
+ const d=new Date(),today=d.toDateString()
+ if(day===today)return
+ day=today;marks=[];clearWords()
+ try{const x=JSON.parse(localStorage.getItem(key));if(x?.day===day&&Array.isArray(x.marks))marks=x.marks;else localStorage.removeItem(key)}catch{stored=false}
+ const n=(d.getDay()+6)%7
+ $('date').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
+ $('theme').textContent=days[n][0];$('question').textContent=days[n][1]
+ $('week').innerHTML=days.map(([name,q],i)=>'<li class="'+(n===i?'today':'')+'"><b>'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]+' · '+name+'</b> — '+q+'</li>').join('')
+ const hour=d.getHours()
+ show(hour<5||hour>=21?5:hour<9?0:hour<12?1:hour<15?2:hour<18?3:4)
+}
+$('done').onclick=()=>{
+ refresh()
+ marks=marks.includes(active)?marks.filter(i=>i!==active):[...marks,active]
+ try{localStorage.setItem(key,JSON.stringify({day,marks}));stored=true}catch{stored=false}
+ show(active)
+}
+let chosen=[]
+function paint(){
+ for(const b of $('words').children)b.setAttribute('aria-pressed',chosen.includes(b.textContent))
+ $('response').textContent=chosen.length?'I notice '+chosen.join(' and ')+'. How strong is each feeling, from 0 to 5?':'If nothing fits, simply notice what’s happening in your body.'
+}
+function clearWords(){chosen=[];paint()}
+for(const word of ['relief','hope','curiosity','joy','gratitude','longing','sadness','grief','loneliness','anger','frustration','worry','fear','numbness','uncertainty']){
+ const b=document.createElement('button');b.textContent=word
+ b.onclick=()=>{chosen=chosen.includes(word)?chosen.filter(x=>x!==word):[...chosen,word].slice(-2);paint()}
+ $('words').append(b)
+}
+$('clear').onclick=clearWords
+$('snapshot').ontoggle=()=>{if(!$('snapshot').open)clearWords()}
+window.addEventListener('pagehide',clearWords)
+refresh();setInterval(refresh,30000);window.addEventListener('focus',refresh)
+</script></body></html>
