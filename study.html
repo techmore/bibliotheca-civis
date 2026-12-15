@@ -3,9 +3,13 @@
 <title>My study · Bibliotheca Civis</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ed;color:#193932;font:16px/1.55 system-ui}main{width:min(1080px,92%);margin:auto;padding:24px 0 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding-bottom:18px}small,header>a,legend{font:650 12px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase}a,small{color:#893e28;text-underline-offset:4px}header a{color:inherit;text-decoration:none}nav{font-size:14px}a:hover{text-decoration:underline}.hero{position:relative;overflow:hidden;background:#153c34;color:#fff6df;padding:clamp(26px,5vw,58px);isolation:isolate}.hero small{color:#efc689}.hero p{margin:0;max-width:33em}.hero svg{position:absolute;right:2%;top:0;height:100%;z-index:-1;width:32%;color:#d6b67a}h1,h2,h3,blockquote{font:normal 34px/1.13 Georgia,serif;margin:10px 0 16px}h1{font-size:clamp(42px,6vw,74px);font-style:italic}h3{font-size:24px}section{margin-top:34px;border-top:1px solid #9fa897;padding-top:18px}article{min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:5%}p{margin:9px 0 16px}label{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #d7d5c5;cursor:pointer}label span{flex:1}input{width:20px;height:20px;accent-color:#205447;flex:none}label:has(:checked){color:#526960;background:#e9ecde}em,.hint{font-size:14px;color:#58645a}button,select,textarea{font:inherit;color:inherit;background:#fffdf6;border:1px solid #a2a28c;padding:8px;border-radius:4px;max-width:100%}button,select,summary{cursor:pointer}textarea{width:100%;padding:16px;resize:vertical}button:hover,button[aria-pressed=true]{background:#193932;color:white}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.tabs button{flex:1;font-size:14px}#lesson{background:#f0ebdc;padding:22px;border-left:3px solid #a46b39}#lesson p{min-height:3em}progress{width:100%;accent-color:#903e27;height:9px}details{border-bottom:1px solid #c5c9b7;padding:13px 0}summary{font:22px Georgia}blockquote{font-style:italic;font-size:24px;line-height:1.45;color:#79432c}footer{margin-top:32px;border-top:3px double;padding-top:16px}#status{font-size:14px} @media(max-width:850px){.hero svg{opacity:.16}.pair{grid-template-columns:1fr;gap:0}.hero p{max-width:100%}}@media print{nav,button,textarea,#notes,footer{display:none}.pair{display:block}section{break-inside:avoid}}
+#episcopal li{padding:10px 0 10px 32px;position:relative}
+#episcopal li input{position:absolute;left:0;top:10px;cursor:pointer}
+#episcopal li:has(:checked){color:#526960;background:#e9ecde}
+#episcopal ol{padding-left:26px}
 </style>
 <main>
-<header><a href="index.html">✥　Bibliotheca Civis</a><nav><a href="#today">Today</a><a href="#path">Reading path</a><a href="rosary.html">Rosary</a><a href="#latin">Latin</a><a href="#office">Office</a><a href="practice.html">Daily practice</a><a href="#notes">Journal</a></nav></header>
+<header><a href="index.html">✥　Bibliotheca Civis</a><nav><a href="#today">Today</a><a href="#path">Reading path</a><a href="rosary.html">Rosary</a><a href="#latin">Latin</a><a href="#office">Office</a><a href="#episcopal">Episcopal</a><a href="practice.html">Daily practice</a><a href="#notes">Journal</a></nav></header>
 <div class="hero"><small>The Citizen’s Library　 /　 My study</small><h1>Ora et lege</h1><p>Pray and read. A quiet hour with Benedict, Bernard and Augustine, one passage at a time.</p><p><a href="rosary.html" style="display:inline-block;background:#fff6df;color:#153c34;border-radius:6px;padding:10px 15px;font-weight:700">Pray the Rosary: all 15 decades →</a></p>
 <svg viewBox="0 0 300 260" aria-hidden="true" fill="none" stroke="currentColor">
 <circle cx="150" cy="120" r="100"/><circle cx="150" cy="120" r="94" stroke-dasharray="1 5" stroke-width="5"/><circle cx="150" cy="120" r="77"/><path d="M150 7V162M37 120H263M72 42L228 198M228 42L72 198" opacity=".5"/><path d="M150 50L158 110L198 120L158 128L150 158L142 128L102 120L142 110Z" fill="currentColor"/>
@@ -20,6 +24,36 @@
 <section id="office"><small>Discernment　 /　 Night prayer</small><h2>Finding a familiar Compline</h2>
 <p>Keep the Little Office as home base. On a few ordinary evenings, try Monastic Compline with Psalms 4, 90 and 133. Then try Roman Compline on different weekdays. Use <a href="https://www.divinumofficium.com/">Divinum Officium</a> to compare the Monastic and 1960 Roman versions.</p>
 <p>Which words stayed with you the following day? When the weekend changed your routine, which prayer did you want to come back to?</p></section>
+<section id="episcopal">
+<div class="row"><small>Ora et lege　 /　 Twelve weeks</small><small id="officeCount" role="status"></small></div>
+<h2>The Episcopal Daily Office</h2>
+<p>Begin at the end of the day. Leave a prayer book by your chair and say Compline aloud. If someone joins you, take alternate verses of the psalm. If you are alone, leave a little silence between verses.</p>
+<p>Page numbers refer to the Episcopal Church’s 1979 <a href="https://www.bcponline.org/DailyOffice/dailyoff.html"><i>Book of Common Prayer</i></a>. Take a week for each reading, or linger over one that draws you back.</p>
+<progress id="officeProgress" aria-label="Episcopal readings completed" max="12" value="0"></progress>
+<details open><summary>I · Keeping the hours</summary>
+<p><a href="https://www.bcponline.org/DailyOffice/compline.html">Compline</a> · <a href="https://www.bcponline.org/DailyOffice/mp1.html">Morning Prayer</a> · <a href="https://www.bcponline.org/DailyOffice/noonday.html">Noonday</a> · <a href="https://www.bcponline.org/DailyOffice/ep1.html">Evening Prayer</a></p>
+<ol>
+<li>Pray Compline (p. 127) with Psalm 4. Which words are hardest to say after a difficult day?</li>
+<li>Open Morning Prayer, Rite I (p. 37). Read the Venite, then Psalm 95. Where does the psalm change its tone?</li>
+<li>Pause at noon (p. 103). Read Psalm 121 before returning to work. What do you hear in the repeated promise of keeping?</li>
+<li>At Evening Prayer, Rite I (p. 61), read the Magnificat alongside Luke 1:46–55. Say it again slowly, with a pause at each asterisk.</li>
+</ol></details>
+<details><summary>II · Learning to listen</summary>
+<ol start="5">
+<li>Read the Rule of St. Benedict, chapters 8–16. Draw the hours of a monastic day. Which hour would you most like to share with someone?</li>
+<li>Read chapters 19–20 on reverence and prayer. Try singing one verse of Psalm 4 on a single note, then listen in silence.</li>
+<li>Read Augustine’s <a href="https://www.newadvent.org/fathers/1102130.htm">Letter to Proba, §§17–20</a>. Why keep appointed hours if we are to pray always?</li>
+<li>Read George Herbert’s “Prayer (I)” alongside the general thanksgiving in Morning Prayer. Choose one image to carry into the evening.</li>
+</ol></details>
+<details><summary>III · Praying together</summary>
+<ol start="9">
+<li>Read the opening of Holy Eucharist, Rite I (p. 323) and Rite II (p. 355). Visit a parish and follow the congregation’s responses. What did you notice when everyone spoke together?</li>
+<li>Read the Song of Simeon in Luke 2:25–35. Listen for it at Evensong or pray it at Compline. Ask a parish musician how to learn a psalm tone.</li>
+<li>Read Benedict, chapters 48 and 53. Bake bread or prepare a simple meal. Invite someone to share it and try the <a href="https://www.bcponline.org/DailyOffice/devotion.html">evening devotion</a> (p. 139).</li>
+<li>Read Benedict, chapter 72. Review your <a href="#notes">journal</a>. Choose one hour to keep for another month and bring one question to a priest or spiritual director.</li>
+</ol></details>
+<p class="hint">In southeastern Pennsylvania, explore <a href="https://www.stpaulsdoylestown.org/what-to-expect">St. Paul’s in Doylestown</a>, <a href="https://www.stlukesnewtownpa.org/">St. Luke’s in Newtown</a> or <a href="https://www.s-clements.org/services">Latin Vespers at S. Clement’s in Philadelphia</a>. For a small prayer group, see the <a href="https://diopa.org/vision/empowering-local-ministry">diocese’s house church guidance</a>.</p>
+</section>
 <section><small>Reference shelf</small><h2>Alongside the books</h2>
 <details open><summary>Augustine in Latin and English</summary><p><a href="editions/Pocket-I.pdf">Confessions I–VIII</a> · <a href="editions/Pocket-II.pdf">IX–XIII</a> · <a href="augustine.html">Augustine catalogue</a></p>Compare one paragraph in Chadwick with the facing Latin and Pilkington translation. Begin with the restless heart in I.1.</details>
 <details><summary>Prayer and the Mass</summary><p><a href="https://www.newadvent.org/fathers/1102130.htm">Letter 130 to Proba, §§17–20</a> asks why we pray at set times. Read it alongside your Little Office. After Sunday Mass, look up one gesture or prayer in Jungmann’s <i>The Mass of the Roman Rite</i>.</p></details>
@@ -66,7 +100,7 @@ let lesson=el('lesson')
 el('tabs').replaceChildren()
 ;['I · Love','II · Freedom','III · Rome'].forEach((name,n)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',n===Math.floor(i/4));b.onclick=()=>path(n*4);el('tabs').append(b)})
 lesson.innerHTML='<small>Reading '+(i+1)+' of 12</small><h3>'+readings[i][0]+'</h3><p>'+readings[i][1]+'</p>'
-function tally(){let n=data.done.filter(Boolean).length;document.querySelector('progress').value=n;el('count').textContent=n+' / 12 read'}
+function tally(){let n=data.done.filter(Boolean).length;el('path').querySelector('progress').value=n;el('count').textContent=n+' / 12 read'}
 tick(lesson,'Finished this reading',!!data.done[i],v=>{data.done[i]=v;tally()});tally()
 el('back').disabled=i===0;el('next').disabled=i===11}
 el('back').onclick=()=>path(data.index-1);el('next').onclick=()=>path(data.index+1)
@@ -74,6 +108,22 @@ function journal(day){el('day').value=day||today();el('note').value=data.notes[e
 el('day').onchange=e=>journal(e.target.value);el('now').onclick=()=>journal()
 el('note').oninput=e=>{data.notes[el('day').value||today()]=e.target.value;store()}
 el('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,tasks,readings},null,2)],{type:'application/json'}));a.download='study-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const weeks=[...document.querySelectorAll('#episcopal li')]
+data.episcopal ??= []
+function officeTally(){
+  const n=data.episcopal.filter(Boolean).length
+  el('officeProgress').value=n
+  el('officeCount').textContent=n+' / '+weeks.length+' read'
+}
+weeks.forEach((week,i)=>{
+  const check=document.createElement('input')
+  check.type='checkbox'
+  check.setAttribute('aria-label','Complete Episcopal reading '+(i+1))
+  check.checked=!!data.episcopal[i]
+  check.onchange=()=>{data.episcopal[i]=check.checked;officeTally();store()}
+  week.prepend(check)
+})
+officeTally()
 daily();journal();path(data.index)
 let current=today()
 function rollover(){if(current!==today()){if(el('day').value===current)journal();current=today();daily()}}
