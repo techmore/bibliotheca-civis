@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monastic Diurnal inserts · Bibliotheca Civis</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:1.3rem 4% 4rem;max-width:1070px;background:#f9f6ec;color:#203a33;font:1.12rem/1.5 Georgia,serif}a{color:#853220;text-underline-offset:.2em}nav,small,b,label,.btn,summary{font:600 .82rem/1.5 system-ui}nav,.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}nav{justify-content:space-between;border-bottom:1px solid #b29b73;padding-bottom:1rem}small{color:#873321;text-transform:uppercase;letter-spacing:.075em}h1,h2,h3{font-weight:400;line-height:1.1;margin:.4em 0}h1{font-size:clamp(2.25rem,6vw,4rem)}h2{font-size:2rem;margin-top:1.3em}h3{font-size:1.55rem}header{padding:2rem 0 1rem}p{max-width:70ch}.btn{display:inline-block;padding:.8em 1.1em;border:1px solid #23483c;text-decoration:none;color:#23483c}.main{background:#23483c;color:white}details{border-block-start:1px solid #cdbd9c;padding:1.2em 0}summary{cursor:pointer;font-size:1.1rem}summary:hover,a:hover{text-decoration:underline}input,button{padding:.45em;color:inherit;font:inherit;background:#fffdf6;border:1px solid #aa9876}button{cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:1rem;margin:1.3rem 0}article{padding:1.2rem;background:#fffdf7;border:1px solid #cdbd9c}ol{padding-left:1.6em}li{margin:.7em 0}li::marker,b{color:#8a3628}b{float:right;margin-top:.25em}i{display:inline-block;width:.7em;height:.7em;border:1px solid #0002;border-radius:50%;margin-right:.35em}em{font-size:.92em}li div{clear:both}#ribbons{padding:1.1rem;background:#eeebdd;border-left:3px solid #8a3628}#ribbons p{margin:.5em 0}footer{margin-top:2em;font-size:.92em}article:target{outline:2px solid #853220}.note{font-size:.94em}
+@media print{nav,.tools,button,details:not([open]),footer{display:none}body{padding:0;font-size:10pt}article{break-inside:avoid}h1{font-size:22pt}}
+</style>
+<nav><a href="../study.html#monastic">✥ Bibliotheca Civis</a><a href="#daily">Set ribbons</a><a href="#hours">Day hours</a><a href="#example">Advent Vespers</a></nav>
+<header><small>Farnborough · Saint Michael’s Abbey Press</small><h1>The Monastic Diurnal</h1>
+<p>Sixteen inserts to keep between the pages. For your first evening, print sheet 1 and follow the numbered prayers. Keep sheet 4 nearby when you set the ribbons for another day.</p>
+<div class="tools"><a class="btn main" href="diurnal-letter.pdf">Print US Letter · 4 sheets</a><a class="btn" href="diurnal-a4.pdf">Print A4 · 4 sheets</a></div></header>
+<details><summary>Cutting and laminating</summary>
+<p>Open the PDF for your paper size. Print single-sided at <strong>Actual size / 100%</strong>. Measure the one-inch line at the bottom. Cut one card on its grey outline and try it in your copy before printing the rest.</p>
+<p>Each card is 3.45 × 4.85 inches (about 88 × 123 mm). Cut the paper first. Leave space between cards when applying a self-sealing sheet, then trim with roughly ⅛ inch (3 mm) of clear seal all around, or follow the sheet maker’s margin. Round the clear corners away from the paper. A finished card with that border is 3.70 × 5.10 inches. Keep just the cards in use inside the book.</p>
+<p>Sheet 1 covers the December example. Sheet 2 runs from Lauds through Sext. Sheet 3 covers None, Vespers, Compline and a separate Matins outline. Sheet 4 holds the page key, weekday table, reusable ribbon card and seasonal calendar.</p></details>
+<details><summary>First time with the book</summary>
+<p><strong>Find the weekly text.</strong> Plain 220 is Tuesday Vespers in the Psalter. 220* belongs to the seasonal section. A plus sign on a card means keep reading forward. Square brackets lead to saints and parentheses to the Common.</p>
+<p><strong>Follow a line.</strong> The words before … tell you where to start. Continue in the book to the final words shown. These are English recognition cues. Your edition’s wording and line breaks may differ. Use your book’s complete text.</p>
+<p><strong>Read both parts.</strong> Alone, say the verse ℣ and reply ℟. At a priest’s greeting use “O Lord, hear my prayer” and “And let my cry come unto thee.” The preparation is optional. Start the formal opening at “O God, come to my assistance.”</p>
+<p><strong>Ant.</strong> means antiphon, a short refrain. Say it before and after the indicated psalm or group. A star within a verse marks a pause. Add Glory be after each psalm unless the instructions group them. A chapter is a short reading. A collect is the prayer after “Let us pray.”</p>
+<p><strong>Check the day.</strong> A feast or season can replace part of the weekly text. Read the special directions first. The calendar links identify the day. An Ordo supplies the detailed exceptions, including commemorations and first Vespers.</p></details>
+<h2 id="daily">Set the ribbons</h2>
+<div class="tools"><label for="date">Prayer date</label><input type="date" id="date"><button id="today">Today</button><button id="dec">15 Dec 2026</button></div>
+<p class="note">Weekly starting pages for the Farnborough Diurnal. Check the day’s feast and first Vespers before using the defaults.</p>
+<section id="ribbons" aria-live="polite">Choose a day on card 14, then set the six ribbons with card 15.</section>
+<details><summary>Mark the three changing pages for this date</summary>
+<p class="note">Use your Ordo or the headings in the book. Your entries stay in this browser. Keep any stars or brackets with the numbers.</p>
+<div class="tools"><label>Green · Chapter <input id="green" size="9" maxlength="18"></label><label>Black · Antiphon <input id="black" size="9" maxlength="18"></label><label>White · Collect <input id="white" size="9" maxlength="18"></label></div><p id="saved" role="status"></p></details>
+<h2 id="hours">Read the cards</h2>
+<p class="note">The reusable cards give English cues for fixed texts. “Day or Proper” means use the weekday text unless the calendar assigns a special one.</p>
+<details><summary>Lauds · Prime · Terce · Sext</summary><div class="grid">%%1%%</div></details>
+<details><summary>None · Vespers · Compline · Matins</summary><div class="grid">%%2%%</div></details>
+<details><summary>Page key · Weekday table · Ribbons · Calendar</summary><div class="grid">%%3%%</div></details>
+<details id="example"><summary>Tuesday Vespers · 15 December 2026 only</summary><div class="grid">%%0%%</div></details>
+<footer><small>Reading desk</small><p>Independent study aid. Check the <a href="https://saintsshallarise.blogspot.com/p/quick-guide-to-day-hours-in-monastic.html">hour guide</a>, <a href="https://saintsshallarise.blogspot.com/2010/08/quick-reference-sheet-tuesday.html">Tuesday pages</a>, <a href="https://saintsshallarise.blogspot.com/2022/11/saying-traditional-benedictine-office.html">Advent directions</a> and <a href="https://saintsshallarise.blogspot.com/2025/09/on-saying-matins-pt-1-two-forms-of.html">Matins outline</a>. For a full parallel text choose Monastic 1963 at <a href="https://www.divinumofficium.com/">Divinum Officium</a>.</p></footer>
+<script>
+const input=document.getElementById('date'),box=document.getElementById('ribbons'),week=%%pages%%
+const phases=[['2026-11-29','Advent'],['2026-12-25','Christmas'],['2027-01-06','Epiphany and the weeks after'],['2027-01-24','Septuagesima'],['2027-02-10','Lent'],['2027-03-14','Passiontide'],['2027-03-21','Holy Week'],['2027-03-28','Eastertide'],['2027-05-06','Ascension'],['2027-05-16','Pentecost octave'],['2027-05-23','After Pentecost'],['2027-11-28','Advent']]
+const links=['september','december-2026','march-may-2027','june-august-2027','september-to_0317420983']
+const marks=['green','black','white'].map(id=>document.getElementById(id))
+const saved=document.getElementById('saved')
+for(const field of marks)field.oninput=()=>{
+ if(!input.value)return
+ try {localStorage.setItem('diurnal.ribbon.'+input.value,JSON.stringify(marks.map(m=>m.value)));saved.textContent='Saved on this device for '+input.value}
+ catch {saved.textContent='Storage is unavailable. Keep this page open.'}
+}
+function update(){
+ saved.textContent=''
+ let data=input.value==='2026-12-15'?['15*–17*','42*','11*']:['','','']
+ try{const old=JSON.parse(localStorage.getItem('diurnal.ribbon.'+input.value));if(Array.isArray(old))data=old}catch{}
+ marks.forEach((m,i)=>{m.value=data[i]||'';m.disabled=!input.value})
+ const d=input.value
+ if(!d){box.textContent='Select a date or use Today.';return}
+ const date=new Date(d+'T12:00:00'),[l,p,v]=week[date.getDay()]
+ const covered=d>='2026-11-29'&&d<='2027-11-30'
+ const season=covered?phases.filter(x=>x[0]<=d).pop()[1]:'Weekly psalter only'
+ const key= d<'2026-12-01'?0:d<'2027-03-01'?1:d<'2027-06-01'?2:d<'2027-09-01'?3:4
+ const link=covered&&key?'https://saintsshallarise.blogspot.com/p/liturgical-calendar-'+links[key]+'.html':'https://saintsshallarise.blogspot.com/'
+ const example=d==='2026-12-15',late=d>='2026-12-17'&&d<='2026-12-23'
+ const alert=season==='Holy Week'||d>='2027-03-28'&&d<'2027-04-04'
+ const note=example?'Green 15*–17* · Black 42* · White 11*':alert?'Special offices this week. Check the complete Proper before setting any ribbon.':(late?'Check 37* onward for psalm antiphons. Black 35*–36* for the O antiphon. ':'')+'Check the calendar for green (chapter), black (Magnificat antiphon) and white (collect).'
+ box.innerHTML='<strong>'+date.toLocaleDateString('en-US',{dateStyle:'full'})+' · '+season+'</strong><p>Lauds '+l+' after Psalm 66 · Prime '+p+' · Vespers '+v+'</p><p>Evening · Red 1 · Yellow '+v+' · Purple 209</p><p>'+note+'</p><a href="'+link+'">Check the Benedictine calendar ↗</a>'+(example?' · <a href="#example">Read the 34 steps</a>':'')
+}
+function today(){const t=new Date();input.value=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');update()}
+document.getElementById('today').onclick=today
+document.getElementById('dec').onclick=()=>{input.value='2026-12-15';update()}
+input.onchange=update
+function jump(){if(location.hash==='#example')document.getElementById('example').open=true}
+addEventListener('hashchange',jump)
+document.addEventListener('click',e=>{if(e.target.hash==='#example')document.getElementById('example').open=true})
+today();jump()
+</script></html>
