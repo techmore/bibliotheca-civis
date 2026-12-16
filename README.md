@@ -17,3 +17,9 @@ The catalogue lists 49 proposed volumes. Six page counts come from digital proof
 The inline `catalogue` entries contain the year, title, contents, pages, facing-language flag, digital-proof flag and mixed-edition hardcover flag. Keep the print-plan comparison figures in `calculate()` in sync with changes to the catalogue. Check the default paperback estimate against the sum of the individual title prices.
 
 The family path offers a starting conversation for each grade. The adult path provides twelve weekly discussions. Both are introductions to the larger library.
+
+## Daily prayer
+
+Open [the daily reader](https://techmore.github.io/bibliotheca-civis/diurnal/daily/). The site serves static files and stores the current step locally. The bundled calendar covers 2026-12-16 through 2027-03-15 in the Monastic 1963 general calendar. It does not select diocesan observances.
+
+To reproduce the data, use a fresh working directory, copy the Python scripts from diurnal/daily into a subdirectory, and work there. Use Python 3 and the upstream Perl dependencies. Set DO_ROOT to a full checkout of https://github.com/DivinumOfficium/divinum-officium at ec4aea90acbe2c49ab6c381042304be116bf3b1d including web/www/missa for Gospel readings. Run generate.py, pack.py, then check.py. The sibling raw folder caches intermediate HTML. Only publish the texts directory after checking the results. The MIT license for the source appears in diurnal/daily/source-license.txt. The local adapter supplies English for a few untranslated passages, breaks text into sections and ends Prime before the choir chapter office. Review the translation mappings, date configuration, page hints and feast labels before changing the calendar range.
