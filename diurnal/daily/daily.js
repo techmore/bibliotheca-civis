@@ -16,7 +16,9 @@ function feast(d){
  if(['01-02','01-09','01-16','01-23','01-30','02-06'].includes(x))return 'Saturday of Our Lady'
  return d<'2026-12-20'?'Third week of Advent':d<'2026-12-25'?'Fourth week of Advent':d<'2027-01-02'?'Christmas octave':d<'2027-01-06'?'Christmastide':d<'2027-01-14'?'Epiphanytide':d<'2027-01-17'?'First week after Epiphany':d<'2027-01-24'?'Second week after Epiphany':d<'2027-01-31'?'Septuagesima':d<'2027-02-07'?'Sexagesima':d<'2027-02-10'?'Quinquagesima':d<'2027-02-14'?'After Ash Wednesday':d<'2027-02-21'?'First week of Lent':d<'2027-02-28'?'Second week of Lent':d<'2027-03-07'?'Third week of Lent':d<'2027-03-14'?'Fourth week of Lent':'Passiontide'
 }
-let day,hour,mode=1,size=19,steps=[],pos=0,request=0,active=false,auto=true
+let day,hour,mode=1,size=19,steps=[],ids=[],firstVespers=false,pos=0,request=0,active=false,auto=true
+let guide=true
+try{guide=localStorage.getItem('diurnal-guide')!=='off'}catch(e){}
 function duration(d,h){
  const count=officeWords[d][h]
  return Math.ceil(count/125)+'–'+Math.ceil(count/95)+' min'
@@ -52,6 +54,53 @@ function pages(){
  const w=local(day).getDay(),i=Math.min(2,w)
  return [null,[39,59,76,89,102,118,133][w],[146,3,10,16,21,25,32][w],[152,164,184][i],[156,171,191][i],[160,178,198][i],[203,212,220,226,235,243,249][w],260][hour]
 }
+// Plain weekdays, Sunday first. Text shared with these days is in the weekly pages.
+const plainDays=[['2027-01-17'],['2027-01-18'],['2027-01-19'],['2027-02-03'],['2027-01-14'],['2027-01-15'],['2027-02-13']]
+const feasts=['12-21','12-24','12-25','12-26','12-28','01-01','01-06','01-13','01-20','01-21','01-25','01-27','02-01','02-02','02-05','02-24','03-12']
+const indexOf=(list,name)=>list.findIndex(i=>cache[hour][1][i][0]===name)
+function beforeKyrie(d){
+ const list=cache[hour][0][d][1]
+ return list.slice(0,indexOf(list,'Kyrie'))
+}
+function isWeekly(n){
+ const w=local(day).getDay(),kyrie=indexOf(ids,'Kyrie')
+ if(n>kyrie)return false
+ const eveOfSunday=hour===6&&w===6
+ const song=steps.findIndex(s=>s[0]==='Benedictus'||s[0]==='Magnificat')
+ // Sundays and the Saturday in plainDays have their own antiphon for the Benedictus and Magnificat.
+ if((w===0||w===6)&&song>=0&&n>=song-1)return false
+ return (eveOfSunday?['2027-01-16']:plainDays[w]).some(d=>beforeKyrie(d).includes(ids[n]))
+}
+function lookUp(n){
+ const w=local(day).getDay(),d=firstVespers?move(day,1):day,x=d.slice(5)
+ if(hour<6&&w===6&&feast(day)==='Saturday of Our Lady')return 'Our Lady (129)+'
+ if(d<='2027-01-13')for(const anchor of ['2026-12-25','2027-01-01','2027-01-06']){
+  if(d>anchor&&beforeKyrie(anchor).includes(ids[n]))return 'Look up '+fmt(anchor,{month:'short',day:'numeric'})
+ }
+ if(feasts.includes(x))return 'Look up '+fmt(d,{month:'short',day:'numeric'})
+ if(local(d).getDay()===0)return firstVespers?'Look up tomorrow’s Sunday':'Look up this Sunday'
+ return 'Look up '+(d<'2026-12-25'?'Advent':d<'2027-01-06'?'Christmas season':d<'2027-01-14'?'Epiphany':d<'2027-02-10'?'the season':d<'2027-03-14'?'Lent':'Passiontide')
+}
+function collectPage(n){
+ const w=local(day).getDay()
+ if(w&&!firstVespers){
+  const sunday=move(day,-w)
+  if(sunday>=min){
+   const list=cache[hour][0][sunday][1]
+   if(list[indexOf(list,'Collect')]===ids[n])return 'Look up last Sunday'
+  }
+ }
+ return lookUp(n)
+}
+function psalmPage(name){
+ const number=Number((name.match(/^Psalm (\d+)/)||[])[1])
+ if(hour===1&&steps.some(s=>s[0]==='Psalm 92'))return 'Festal · 44+'
+ if(hour!==6||!number)return 'From '+pages()
+ // Feasts borrow psalms from several evenings, and two from the daytime hours.
+ const table=[[109,112,203],[113,116,212],[121,121,184],[126,126,198],[128,128,212],[129,132,220],[134,137,226],[138,140,235],[141,143,243],[145,147,249]]
+ if(number===144)return 'From '+(name.includes('(1-9)')?243:249)
+ return 'From '+(table.find(r=>number>=r[0]&&number<=r[1])||[0,0,pages()])[2]
+}
 function reference(n,i){
  if(hour===0)return 'Breviary'
  const before=steps.slice(0,i).map(s=>s[0])
@@ -68,36 +117,38 @@ function reference(n,i){
  }
  const close=['','p. 75','pp. 8–9','pp. 154–155','pp. 154–155','pp. 154–155','pp. 210–211'][hour]
  const advent=[min,'2026-12-17','2026-12-18','2026-12-22','2026-12-23'].includes(day)
+ const frame=['Antiphon','Repeat antiphon'].includes(n)
  if(n==='Opening')return 'p. 1'
  if(n==='Glory be'&&i)return reference(before.at(-1),i-1)
  if(n==='Magnificat')return 'pp. 209–210'
  if(n==='Benedictus')return 'p. 73'
  if(n==='Psalm 66')return 'p. 58'
  if(n==='Hymn'&&hour>=2&&hour<=5)return 'p. '+[[1,1,1],[151,162,183],[155,169,190],[159,176,196]][hour-2][w]
- if(n==='Collect')return hour===2?close:day===min?'pp. 42*–43*':'Proper of the day'
- if(n==='Commemoration')return 'Proper of the day'
- if(n==='Kyrie'||['Dismissal','Faithful departed'].includes(n))return close
- if(after('Kyrie')&&!['Antiphon','Repeat antiphon'].includes(n))return after('Commemoration')?'Proper of the day':close
- if(['Antiphon','Repeat antiphon'].includes(n)){
+ if(after('Commemoration')&&!['Dismissal','Faithful departed'].includes(n)||n==='Commemoration')return 'Look up the second feast'
+ if(n==='Collect')return hour===2?close:day===min?'pp. 42*–43*':collectPage(i)
+ if(n==='Kyrie'||after('Kyrie'))return close
+ if(frame){
   if(after('Little chapter')){
    if(day===min)return 'pp. 42*–43*'
-   if(hour===6&&day>'2026-12-16'&&day<'2026-12-24'){
-    if(day==='2026-12-21'&&!after('Commemoration'))return 'St Thomas'
-    return 'pp. 35*–36*'
-   }
-   return 'Day or Proper'
+   if(hour===6&&day>'2026-12-16'&&day<'2026-12-24'&&day!=='2026-12-21')return 'pp. 35*–36*'
+   return isWeekly(i)?'After the psalms':lookUp(i)
   }
   if(day===min&&hour>=2&&hour<=5)return 'pp. 13*–15*'
-  if(day>= '2026-12-17'&&day<='2026-12-23'&&advent)return 'From 37*'
+  if(day>='2026-12-17'&&day<='2026-12-23'&&advent)return 'From 37*'
+  // Weekly antiphons are printed with their psalms. If the first is weekly, so are the rest,
+  // even when the season changes the Old Testament song at Lauds.
+  return isWeekly(before.concat(n).indexOf('Antiphon'))?'With the psalm':lookUp(i)
  }
  if(n==='Little chapter'||after('Little chapter')){
   if(hour===2)return 'p. 7'
   if(advent)return hour===6?'pp. 15*–17*':hour===1?'pp. 9*–11*':'pp. 13*–15*'
-  return 'Day or Proper'
+  return isWeekly(i)?'After the psalms':lookUp(i)
  }
- if(hour===1&&steps.some(s=>s[0]==='Psalm 92'))return 'Festal · 44+'
- if(hour===6&&steps.some(s=>s[0]==='Psalm 109'))return 'From 203'
- return 'From '+pages()
+ return psalmPage(n)
+}
+function psalmStart(){
+ const first=steps.find(s=>/^Psalm/.test(s[0])&&s[0]!=='Psalm 66')
+ return hour===1&&first[0]==='Psalm 92'?44:Number(psalmPage(first[0]).replace(/\D/g,''))||pages()
 }
 function cue(lines){
  const text=lines.map(s=>s.replace(/^\d+:\d+\s+/,'').replace(/^(Ant\.|℣\.|℟\.(br\.)?)\s*/,'').replace(/[✠✙*†]/g,'').trim())
@@ -112,12 +163,21 @@ function cue(lines){
 function updateToggle(){
  $('toggle').textContent=$('prayers').querySelector('details[open]')?'Collapse all':'Expand all'
 }
+function marker(text){
+ const p=document.createElement('p')
+ p.className='mark';p.lang='en';p.textContent=text
+ return p
+}
 function render(){
  const area=$('prayers')
  const opened=Array.from(area.children,a=>a.open)
  area.style.setProperty('--size',size+'px')
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode))
  area.replaceChildren();$('jump').replaceChildren()
+ const seen=new Set()
+ document.body.classList.toggle('guided',guide);$('guide').setAttribute('aria-pressed',guide)
+ $('starts').textContent=names[hour]+' starts here. '+hourNotes[hour]
+ $('ends').textContent=names[hour]+' ends here. You have finished.'
  steps.forEach(([name,en,la],i)=>{
   const a=document.createElement('details'),summary=document.createElement('summary')
   const heading=document.createElement('span'),num=document.createElement('span'),page=document.createElement('small')
@@ -128,13 +188,24 @@ function render(){
   const lines=mode===1?en:la
   short.className='cue';short.textContent=cue(lines)
   short.lang=body.lang=mode===2?'la':'en'
-  summary.append(heading,short);a.append(summary,body)
+  const about=explain(name,steps.slice(0,i).map(s=>s[0]))
+  summary.append(heading)
+  // Explain each kind of prayer the first time it appears. Opened prayers always show the note.
+  if(about){
+   const note=document.createElement('span'),repeat=seen.has(about)
+   note.className='note'+(repeat?' again':'');note.textContent=about;seen.add(about)
+   summary.append(note)
+  }
+  summary.append(short);a.append(summary,body)
+  const next=steps[i+1]
+  body.append(marker('▶ Start reading'))
   a.open=!!opened[i];a.ontoggle=updateToggle
   for(const t of lines){
    const p=document.createElement('p'),prefix=t.match(/^(\d+:\d+|℣\.|℟\.(?:br\.)?|Ant\.)\s+/)
    if(prefix){const label=document.createElement('i');label.textContent=prefix[0];p.append(label)}
    p.append(t.slice(prefix?prefix[0].length:0));body.append(p)
   }
+  body.append(marker('■ Stop. '+(next?'Next: '+next[0]:'This is the last prayer')))
   area.append(a);$('jump').add(new Option((i+1)+' · '+name,i))
  })
  updateToggle()
@@ -174,13 +245,13 @@ async function read(d,h){
   }
   if(id!==request)return
   const [dates,items]=cache[h], [obs,list]=dates[d]
-  steps=list.map(i=>items[i])
-  const first=obs.split('Commemoratio:')[0].includes('Vespera de sequenti')
+  ids=list;steps=list.map(i=>items[i])
+  const first=firstVespers=obs.split('Commemoratio:')[0].includes('Vespera de sequenti')
   $('home').hidden=true;$('reader').hidden=false
   $('title').textContent=names[h];$('estimate').textContent=duration(d,h);document.title=names[h]+' · '+d
   $('when').textContent=fmt(d,{weekday:'long',month:'long',day:'numeric'})
   $('observance').textContent=first?(h===6?'First Vespers · ':'')+feast(move(d,1)):feast(d)
-  $('book').textContent=h===0?'Night office · Read here or use a separate Monastic Breviary.':h===7?'Diurnal · Begin on page 256. The opening comes after the confession.':'Diurnal · Opening 1 · Weekly psalms '+pages()+' onward. Feasts can change the psalms.'
+  $('book').textContent=h===0?'Night office · Read here or use a separate Monastic Breviary.':h===7?'Diurnal · Begin on page 256. The opening comes after the confession.':'Diurnal · Opening on page 1 · Today’s '+names[h]+' psalms start on page '+psalmStart()+'.'
   $('prayers').replaceChildren()
   render();active=true
   window.scrollTo(0,0);position(0)
@@ -213,6 +284,11 @@ $('before').onclick=()=>go(pos-1)
 $('after').onclick=()=>{if(pos===steps.length-1){choose(day)}else go(pos+1)}
 for(const button of document.querySelectorAll('[data-mode]'))button.onclick=()=>{
  const atTop=scrollY<12;mode=Number(button.dataset.mode);render();position(pos);if(!atTop)go(pos)
+}
+$('guide').onclick=()=>{
+ guide=!guide
+ try{localStorage.setItem('diurnal-guide',guide?'on':'off')}catch(e){}
+ const atTop=scrollY<12;render();position(pos);if(!atTop)go(pos)
 }
 function resize(delta){size=Math.min(32,Math.max(16,size+delta));$('prayers').style.setProperty('--size',size+'px');if(scrollY>12)go(pos)}
 $('larger').onclick=()=>resize(2);$('smaller').onclick=()=>resize(-2)
